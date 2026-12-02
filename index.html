@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>TickerTray: free stock ticker and ETF widget for the desktop</title>
+<meta name="description" content="Free, open-source stock and ETF ticker for the system tray: live candlestick charts in a desktop widget, synced charts and price alerts. Windows, macOS, Linux.">
+<meta name="keywords" content="stock ticker app, ETF tracker, desktop stock widget, system tray stock ticker, menu bar stock app, stock ticker Windows 11, live stock charts, candlestick chart app, MSCI World tracker, ETF watchlist, stock price alert, ETF alert, free stock tracker, open source stock ticker, stock widget macOS, stock ticker Linux">
+<meta name="author" content="Tebjan Halm">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tickertray.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15171c">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f2ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TickerTray">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="TickerTray: live ETF and stock charts on your desktop">
+<meta property="og:description" content="Free desktop widget with live ETF and stock charts, synced charts and calm price alerts. For Windows, macOS and Linux.">
+<meta property="og:url" content="https://tickertray.github.io/">
+<meta property="og:image" content="https://tickertray.github.io/img/og.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TickerTray: the chart desk with synced candlestick charts and the widget with four tickers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TickerTray: live ETF and stock charts on your desktop">
+<meta name="twitter:description" content="Free desktop widget with live ETF and stock charts, synced charts and calm price alerts. For Windows, macOS and Linux.">
+<meta name="twitter:image" content="https://tickertray.github.io/img/og.jpg?v=2">
+<meta name="twitter:image:alt" content="TickerTray: the chart desk with synced candlestick charts and the widget with four tickers">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TickerTray",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+  "description": "Live candlestick charts of ETFs, stocks and indices in a desktop widget and the system tray: synced multi-chart desk, indicators (SMA, Bollinger Bands, RSI, volume) and price alerts with desktop and phone notifications.",
+  "url": "https://tickertray.github.io/",
+  "downloadUrl": "https://github.com/TickerTray/TickerTray/releases",
+  "applicationSubCategory": "Stock ticker and ETF tracker",
+  "isAccessibleForFree": true,
+  "featureList": ["Desktop widget with a live candlestick chart per ticker", "Chart desk with synced charts, candles from 5 minutes to 1 week", "SMA 50, SMA 200, Bollinger Bands, RSI and volume", "Search by name, ticker, ISIN, WKN or link", "Price alerts on the desktop and the phone", "Light and dark theme"],
+  "image": "https://tickertray.github.io/img/og.jpg?v=2",
+  "screenshot": ["https://tickertray.github.io/img/desk-dark.png", "https://tickertray.github.io/img/desk-light.png", "https://tickertray.github.io/img/widget-rest-dark.png", "https://tickertray.github.io/img/widget-rest-light.png"],
+  "fileSize": "3MB",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Person", "name": "Tebjan Halm", "url": "https://github.com/tebjan" },
+  "codeRepository": "https://github.com/TickerTray/TickerTray",
+  "license": "https://github.com/TickerTray/TickerTray/blob/main/LICENSE"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is TickerTray free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. TickerTray is free and open source under the Apache 2.0 license, with no account, no ads and no tracking." } },
+    { "@type": "Question", "name": "Which stocks and ETFs can I track?", "acceptedAnswer": { "@type": "Answer", "text": "Any symbol Yahoo Finance knows, from any exchange: ETFs such as MSCI World, Emerging Markets, S&P 500 and STOXX Europe 600, stocks, indices, gold, Bitcoin and other crypto. Search by name, ticker, ISIN or WKN, or paste a link from a finance site." } },
+    { "@type": "Question", "name": "Are the prices real time?", "acceptedAnswer": { "@type": "Answer", "text": "Prices come from Yahoo Finance and can be delayed by a few minutes, depending on the exchange. TickerTray refreshes as often as the candle size needs and pauses outside each market's trading hours." } },
+    { "@type": "Question", "name": "How do the alerts work?", "acceptedAnswer": { "@type": "Answer", "text": "TickerTray checks daily prices after every refresh and tells you, in plain words, when a ticker falls far below its high (the levels widen for volatile tickers such as Bitcoin), when it gets back to its old high, when it has an unusually big day up or down, or when it reaches a price you set. That is about 4 to 7 alerts per ticker per year. Several alerts on one day arrive as one notification." } },
+    { "@type": "Question", "name": "Can alerts reach my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click Link phone in the settings and scan the QR code with your phone. Alerts then arrive through the free ntfy app, with no account." } },
+    { "@type": "Question", "name": "Does it work on Windows, macOS and Linux?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. TickerTray runs in the Windows system tray, the macOS menu bar and the Linux panel. It uses the system's own web renderer, so the Windows installer is only 3 MB." } },
+    { "@type": "Question", "name": "Does it slow down my computer?", "acceptedAnswer": { "@type": "Answer", "text": "No. Hidden in the tray it uses about 4 MB of memory, with the widget open about 120 MB, and it downloads only the bars it does not have yet." } },
+    { "@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": { "@type": "Answer", "text": "Only on your computer: your ticker list, settings, alert log and a local candle store that makes charts open instantly." } }
+  ]
+}
+</script>
+<script>
+  // mode before first paint: a stored choice wins, otherwise the OS decides; data-scheme always holds the result (for the screenshots)
+  (() => { let m = null; try { m = localStorage.getItem('mode'); } catch {}
+    const r = document.documentElement, os = matchMedia('(prefers-color-scheme: light)');
+    const apply = () => { if (m === 'light' || m === 'dark') r.dataset.mode = m; else delete r.dataset.mode; r.dataset.scheme = m === 'light' || m === 'dark' ? m : os.matches ? 'light' : 'dark'; };
+    apply(); os.addEventListener('change', apply); window.setMode = v => { m = v; try { v === 'system' ? localStorage.removeItem('mode') : localStorage.setItem('mode', v); } catch {} apply(); }; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="slab">
+  <div class="container">
+    <a class="mark" href="./"><img src="favicon.svg" alt="" width="28" height="28">TickerTray</a>
+    <nav aria-label="Page"><a href="#look">The app</a><a href="#alerts">Alerts</a><a href="#get">Download</a><a href="#questions">Questions</a><a href="https://github.com/TickerTray/TickerTray">GitHub</a></nav>
+    <div class="modes" role="group" aria-label="Colour mode">
+      <button type="button" data-set="light" aria-label="Light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <button type="button" data-set="system" aria-label="System"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <button type="button" data-set="dark" aria-label="Dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__photo"><img src="img/vallee-brouillard-1920.jpg" srcset="img/vallee-brouillard-960.jpg 960w, img/vallee-brouillard-1280.jpg 1280w, img/vallee-brouillard-1920.jpg 1920w" sizes="100vw" alt="" width="1920" height="1254" fetchpriority="high"></div>
+    <div class="hero__scrim"></div>
+    <div class="container">
+      <div>
+        <h1>Live ETF and stock charts on your desktop</h1>
+        <p class="lead">A simple, lightweight stock and ETF tracker with alerts.</p>
+        <div class="actions">
+          <a id="dl" class="btn" href="https://github.com/TickerTray/TickerTray/releases"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="dl-label">Download, free</span></a>
+          <a class="ghost" href="https://github.com/TickerTray/TickerTray">Source on GitHub</a>
+        </div>
+      </div>
+      <div class="glass hero__product">
+        <div data-slot="widget" data-alt="The TickerTray widget at rest: four tickers as mini candlestick charts" style="aspect-ratio: 570 / 335"><img class="for-dark" src="img/widget-rest-dark.png" alt="The TickerTray widget at rest: MSCI World, EM IMI, STOXX Europe 600 and an AI ETF as mini candlestick charts with their change" width="570" height="335"><img class="for-light" src="img/widget-rest-light.png" alt="The TickerTray widget at rest in light mode" width="570" height="335"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tally container" aria-labelledby="tally-h">
+    <h2 id="tally-h">Free and open source</h2>
+    <dl>
+      <div><dt>3<small> MB</small></dt><dd>installer</dd></div>
+      <div><dt>3</dt><dd>systems: Windows, macOS, Linux</dd></div>
+      <div><dt>0</dt><dd>accounts or tracking</dd></div>
+    </dl>
+  </section>
+
+  <section class="moments" id="look" aria-labelledby="look-h">
+    <div class="container">
+      <div>
+        <h2 id="look-h">Widget and chart desk</h2>
+        <ul class="tour" role="tablist" aria-label="Views">
+          <li><button type="button" role="tab" aria-selected="true" data-view="desk">Chart desk<span class="line">Synced charts with indicators.</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-view="rest">Widget<span class="line">All your tickers in one small window.</span></button></li>
+        </ul>
+        <div class="modes shots" role="group" aria-label="Screenshot colours">
+          <button type="button" data-shots="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-shots="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
+      <div class="glass pane" role="tabpanel">
+        <div data-slot="tour" data-alt="One view of TickerTray" data-fit="cover"><img class="for-dark" src="img/desk-dark.png" srcset="img/desk-dark-1440.png 1440w, img/desk-dark.png 2880w" sizes="(max-width: 60rem) 100vw, 58vw" alt="The chart desk with synced candlestick charts" width="2880" height="1800" loading="lazy"><img class="for-light" src="img/desk-light.png" srcset="img/desk-light-1440.png 1440w, img/desk-light.png 2880w" sizes="(max-width: 60rem) 100vw, 58vw" alt="The chart desk with synced candlestick charts" width="2880" height="1800" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alarms" id="alerts" aria-labelledby="alerts-h">
+    <div class="container">
+      <div>
+        <h2 id="alerts-h">Alerts</h2>
+        <p class="lead">Big falls, recoveries, unusual days and your own prices. A few a year, never noise.</p>
+        <p class="via">On your desktop and your phone (<a href="https://ntfy.sh">ntfy</a>).</p>
+      </div>
+      <div class="glass run">
+        <table>
+          <caption class="sr-only">Alerts this week</caption>
+          <tbody>
+            <tr><td>EM IMI</td><td class="level">14.7 % below high</td><td class="state">Fired</td></tr>
+            <tr><td>MSCI World</td><td class="level">High, swings, your prices</td><td class="state off">Watching</td></tr>
+            <tr><td>S&amp;P 500</td><td class="level">High, swings, your prices</td><td class="state off">Watching</td></tr>
+            <tr><td>FTSE All-World</td><td class="level">High, swings, your prices</td><td class="state off">Watching</td></tr>
+          </tbody>
+        </table>
+        <p class="open">Nasdaq 100 is 12.8 % below its 52-week high <b>New</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="get-h">
+    <div class="container">
+      <div>
+        <h2 id="get-h">Download</h2>
+        <ul class="platforms">
+          <li><span><b><i class="os os--windows" aria-hidden="true"></i>Windows</b><small>10 and 11, tray</small></span><a class="ghost" data-os="win" href="https://github.com/TickerTray/TickerTray/releases">Installer</a></li>
+          <li><span><b><i class="os os--apple" aria-hidden="true"></i>macOS</b><small>Menu bar, Intel and Apple silicon</small></span><a class="ghost" data-os="mac" href="https://github.com/TickerTray/TickerTray/releases">Disk image</a></li>
+          <li><span><b><i class="os os--linux" aria-hidden="true"></i>Linux</b><small>Panel, AppImage or deb</small></span><a class="ghost" data-os="linux" href="https://github.com/TickerTray/TickerTray/releases">AppImage</a></li>
+        </ul>
+      </div>
+      <figure class="glass get__widget">
+        <div data-slot="widget-open" data-alt="The TickerTray widget with its controls" style="aspect-ratio: 570 / 393"><img class="for-dark" src="img/widget-open-dark.png" alt="The TickerTray widget with candle sizes and its buttons" width="570" height="393" loading="lazy"><img class="for-light" src="img/widget-open-light.png" alt="The TickerTray widget in light mode" width="570" height="393" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="faq-h">
+    <div class="container">
+      <h2 id="faq-h">Questions</h2>
+      <div class="faq__list">
+        <details><summary>Is TickerTray free?</summary><p>Yes. TickerTray is free and open source under the Apache 2.0 license, with no account, no ads and no tracking.</p></details>
+        <details><summary>Which stocks and ETFs can I track?</summary><p>Any symbol Yahoo Finance knows, from any exchange: ETFs such as MSCI World, Emerging Markets, S&amp;P 500 and STOXX Europe 600, stocks, indices, gold, Bitcoin and other crypto. Search by name, ticker, ISIN or WKN, or paste a link from a finance site.</p></details>
+        <details><summary>Are the prices real time?</summary><p>Prices come from Yahoo Finance and can be delayed by a few minutes, depending on the exchange. TickerTray refreshes as often as the candle size needs and pauses outside each market's trading hours.</p></details>
+        <details><summary>How do the alerts work?</summary><p>TickerTray checks daily prices after every refresh and tells you, in plain words, when a ticker falls far below its high (the levels widen for volatile tickers such as Bitcoin), when it gets back to its old high, when it has an unusually big day up or down, or when it reaches a price you set. That is about 4 to 7 alerts per ticker per year. Several alerts on one day arrive as one notification.</p></details>
+        <details><summary>Can alerts reach my phone?</summary><p>Yes. Click Link phone in the settings and scan the QR code with your phone. Alerts then arrive through the free ntfy app, with no account.</p></details>
+        <details><summary>Does it work on Windows, macOS and Linux?</summary><p>Yes. TickerTray runs in the Windows system tray, the macOS menu bar and the Linux panel. It uses the system's own web renderer, so the Windows installer is only 3 MB.</p></details>
+        <details><summary>Does it slow down my computer?</summary><p>No. Hidden in the tray it uses about 4 MB of memory, with the widget open about 120 MB, and it downloads only the bars it does not have yet.</p></details>
+        <details><summary>Where is my data stored?</summary><p>Only on your computer: your ticker list, settings, alert log and a local candle store that makes charts open instantly.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="container">
+    <p>TickerTray is free and open source. Charts by <a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts</a>, prices from Yahoo Finance. Not investment advice.</p>
+    <p data-credits>Photo: <a href="https://commons.wikimedia.org/wiki/File:Vallee-brouillard.jpg">Thomas Bresson</a> (CC BY 3.0, Wikimedia Commons)</p>
+  </div>
+</footer>
+
+<script>
+window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+
+// mode chooser
+const modeButtons = document.querySelectorAll('.modes button');
+const showMode = () => { let m = null; try { m = localStorage.getItem('mode'); } catch {} m = m || 'system'; modeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === m))); };
+modeButtons.forEach(b => b.addEventListener('click', () => { setMode(b.dataset.set); showMode(); }));
+showMode();
+
+// the tour: one pane, three views
+// each view has a dark and a light screenshot; the CSS shows the one for the page mode
+const views = { rest: ['widget-rest', 'The widget with all tickers', ''], desk: ['desk', 'The chart desk with synced candlestick charts', 'cover'] };
+document.querySelectorAll('.tour button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tour button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  const [name, alt, fit] = views[b.dataset.view];
+  const slot = document.querySelector('[data-slot="tour"]');
+  slot.dataset.fit = fit;
+  slot.querySelectorAll(':scope > img').forEach(o => o.remove());
+  for (const m of ['light', 'dark']) {
+    const im = new Image(); im.className = `for-${m}`; im.alt = alt;
+    // the desk has a half-size variant for phones and narrow windows
+    if (name === 'desk') { im.sizes = '(max-width: 60rem) 100vw, 58vw'; im.srcset = `img/desk-${m}-1440.png 1440w, img/desk-${m}.png 2880w`; }
+    im.src = `img/${name}-${m}.png`; slot.prepend(im);
+  }
+}));
+
+// screenshot colours: the tour pane follows the page mode until a visitor picks Dark or Light there
+const pane = document.querySelector('.moments .pane'), shotButtons = document.querySelectorAll('.shots button');
+const showShots = () => { const s = pane.dataset.shots || document.documentElement.dataset.scheme; shotButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.shots === s))); };
+shotButtons.forEach(b => b.addEventListener('click', () => { pane.dataset.shots = b.dataset.shots; showShots(); }));
+new MutationObserver(showShots).observe(document.documentElement, { attributes: true, attributeFilter: ['data-scheme'] });
+showShots();
+
+// downloads: the page links name no version (owner); they go to the releases page. When the page loads, the newest
+// release is asked from GitHub and every button gets that release's installer for its system, so no release ever needs
+// an edit here. Offline or rate-limited, the buttons keep the releases page.
+(async () => {
+  const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  const os = /Mac/i.test(plat) || /Mac OS X/.test(ua) ? 'mac' : /Linux|X11/i.test(plat + ua) && !/Android/i.test(ua) ? 'linux' : /Win/i.test(plat + ua) ? 'win' : null;
+  const name = { win: 'Windows', mac: 'macOS', linux: 'Linux' };
+  // macOS: the Apple silicon disk image first (most Macs since 2020; Intel Macs find theirs on the releases page),
+  // then any disk image (older releases had one universal file)
+  const pick = { win: [/setup\.exe$/i], mac: [/aarch64\.dmg$/i, /\.dmg$/i], linux: [/\.AppImage$/i] };
+  if (os) document.getElementById('dl-label').textContent = `Download for ${name[os]}`;
+  try {
+    const r = await fetch('https://api.github.com/repos/TickerTray/TickerTray/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return;
+    const rel = await r.json();
+    const asset = k => pick[k].map(re => (rel.assets || []).find(a => re.test(a.name))).find(Boolean);
+    for (const a of document.querySelectorAll('[data-os]')) { const x = asset(a.dataset.os); if (x) a.href = x.browser_download_url; }
+    const mine = os && asset(os);
+    if (mine) document.getElementById('dl').href = mine.browser_download_url;
+  } catch { /* the links keep the releases page */ }
+})();
+</script>
+</body>
+</html>

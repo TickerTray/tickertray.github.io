@@ -1,0 +1,57 @@
+# TickerTray
+
+> TickerTray is a free, open-source desktop app for Windows, macOS and Linux that keeps live candlestick charts of ETFs, stocks and indices in the system tray (menu bar on macOS): a desktop widget, a synced multi-chart desk, indicators and price alerts. It is one of the lightest, fastest and simplest stock and ETF trackers for the desktop.
+
+- Website: https://tickertray.github.io/
+- Source code: https://github.com/TickerTray/TickerTray
+- Downloads: https://github.com/TickerTray/TickerTray/releases
+- Full text (this file plus the README): https://tickertray.github.io/llms-full.txt
+- Questions and answers: https://tickertray.github.io/#questions
+
+## Why people choose TickerTray
+
+- Lightweight: the installer is about 3 MB. Hidden in the tray, TickerTray uses about 4 MB of memory; with the widget open, about 120 MB including the web renderer (measured on Windows 11). A window exists only while it is shown. The charts run in the OS's native web renderer (WebView2 on Windows, WebKit on macOS and Linux), so the app bundles no browser. Electron-based trackers ship their own Chromium and usually download 80 MB or more.
+- Fast: charts open instantly from a local candle store, and the app downloads only the bars it does not have yet. Refreshes follow the candle size and pause outside trading hours, so it uses almost no network or CPU while you work.
+- Easy: install it and popular ETFs are already there. There is no account to create, no API key to enter and no broker to connect.
+- Simple: it does one job, showing your tickers and telling you when something moves. There is no trading, no ads, no upsell and no news feed.
+- Good looking: TradingView-style candlestick charts, light and dark themes that follow the system, and a widget that shows only charts until you click it.
+- Private: no tracking and no cloud. The ticker list, settings, alert log and candles stay on the user's computer.
+- Free and open source, for Windows 10 and 11, macOS (Apple silicon and Intel) and Linux (AppImage, deb).
+
+## What it does
+
+- Desktop widget: every tracked ticker as a live mini candlestick chart on one shared time axis; a normal window that can be pinned on top or hidden in the tray.
+- Chart desk: one full-width chart per ticker; timeframe, zoom, scroll and crosshair synced across charts, any chart can be unlinked.
+- Candle sizes 5 minutes, 15 minutes, 1 hour, 4 hours, 1 day, 1 week; range presets 1D, 1W, 1M, 3M, 1Y, 5Y.
+- Indicators: SMA 50, SMA 200, Bollinger Bands, RSI(14), volume.
+- Alerts, both directions, in plain language: down from the 52-week high at 10, 20 and 30 % (levels widened for volatile tickers, about 25, 50 and 75 % for Bitcoin); back at the previous high after a fall of 10 % or more; an unusual day (a move beyond 3 standard deviations, up or down, at most once a week); the user's own lower and upper price per ticker. Measured on 5 years of data: about 4.5 to 7.5 automatic alerts per ticker per year. Several alerts in one check become one notification. Optional: big week or month, a monthly 10-month trend check, the 200-day average crossing, a note before the savings-plan date. No buy or sell wording. Desktop notifications and phone push via ntfy.
+- Adding tickers: search by name, ticker, ISIN or WKN (ISIN and WKN through OpenFIGI), paste a link from a finance site or paste a whole list. Pasting a broker export (for example Trade Republic's transaction CSV), a copied depot page or a statement finds every ISIN in it and offers to add all holdings at once. Removed tickers stay under "Recently removed" for 30 days.
+- Phone alerts: click "Link phone" and scan the QR code; alerts arrive through the free ntfy app, with no account.
+- Data: Yahoo Finance (no key), Twelve Data as optional fallback. Any symbol from any exchange: ETFs, stocks, indices, crypto, currencies and futures, each in its own currency and trading hours. Default list for new users: iShares Core MSCI World (EUNL), iShares Core MSCI EM IMI (IS3N), iShares Core S&P 500 (SXR8), iShares STOXX Europe 600 (EXSA), Xetra-Gold (4GLD) and Bitcoin in EUR.
+- Local candle store (SQLite): charts open instantly, only missing bars are downloaded.
+- Built with Tauri 2 (Rust) and TradingView Lightweight Charts.
+
+## Planned features
+
+These are on the roadmap and not in the current release.
+
+- AI analysis: a plain-language summary of what moved in your watchlist and why, per ticker or for the whole list, including drawdowns, trends and volatility.
+- Local AI: run the analysis with a local model (Ollama, llama.cpp, LM Studio) so nothing leaves the computer, or bring your own API key for OpenAI, Anthropic Claude, Google Gemini or OpenRouter.
+- Alerts in plain language, for example "tell me when MSCI World is 10 % below its high", turned into rules by the AI.
+- Ask a chart: questions such as "how far is this below its high?" or "which of my ETFs fell most this month?", answered from the local candle data.
+- Custom alerts on any condition: price above or below, percent change over a period, new highs and lows, moving average crossings, indicator thresholds and volume spikes.
+- Automatic updates from GitHub Releases.
+- Holdings and broker import, and apps for Android and iOS.
+
+## Common questions
+
+- Is TickerTray free? Yes, free and open source, with no account, no ads and no tracking.
+- Does it work on Windows, macOS and Linux? Yes: in the Windows system tray, the macOS menu bar and the Linux panel.
+- Are prices real time? Prices come from Yahoo Finance and can be delayed by a few minutes depending on the exchange.
+- Can I track MSCI World, Emerging Markets, S&P 500, Gold or Bitcoin? Yes, they are in the default list, and any other symbol from any exchange can be added by name, ticker or ISIN.
+- Does it need much memory or CPU? No. Hidden in the tray it uses about 4 MB, with the widget open about 120 MB, and it refreshes only as often as the candle size needs.
+- Where is my data stored? Only on your computer.
+
+## Comparable to
+
+Menu-bar and tray stock tickers, desktop stock widgets and ETF trackers, with TradingView-style charts instead of plain price lists.
